@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMBOK Interactive Knowledge Hub | Master Project Management</title>
+  <meta name="description" content="An interactive, beautiful glassmorphism learning platform for PMBOK 7th & 6th Editions. Explore Principles, Performance Domains, ITTOs, active quizzes, and custom case studies.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- App Wrapper with Floating Glow Highlights -->
+  <div class="app-container">
+    <div class="glow-backdrop-1" id="backdrop-glow-cyan"></div>
+    <div class="glow-backdrop-2" id="backdrop-glow-violet"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand" id="brand-container">
+        <div class="sidebar-logo-icon">P</div>
+        <span class="sidebar-brand-text">PMBOK Hub</span>
+      </div>
+
+      <!-- Navigation System -->
+      <nav class="sidebar-nav">
+        <li>
+          <button class="nav-item-btn active" id="nav-btn-dashboard" onclick="switchPage('dashboard')">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-core" onclick="switchPage('core')">
+            <i class="fa-solid fa-shapes"></i>
+            <span>Core Principles</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-matrix" onclick="switchPage('matrix')">
+            <i class="fa-solid fa-table-cells"></i>
+            <span>Process Groups</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-itto" onclick="switchPage('itto')">
+            <i class="fa-solid fa-diagram-project"></i>
+            <span>ITTO Explorer</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-learning" onclick="switchPage('learning')">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Active Learning</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-cases" onclick="switchPage('cases')">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Case Studies</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" id="nav-btn-library" onclick="switchPage('library')">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>Knowledge Library</span>
+          </button>
+        </li>
+      </nav>
+
+      <!-- Sidebar footer with progress bar widget -->
+      <div class="sidebar-footer">
+        <div class="progress-widget">
+          <div class="progress-widget-header">
+            <span>Overall Progress</span>
+            <span id="overall-progress-text">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="overall-progress-bar"></div>
+          </div>
+          <div class="streak-counter" id="study-streak-widget">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span><span id="streak-days-count">1</span> Day Streak</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-workspace">
+      
+      <!-- Top Navigation & Search Context -->
+      <header class="top-navbar">
+        <div class="search-container">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-input" id="global-search-input" placeholder="Search terminology, principles, processes..." oninput="handleGlobalSearch()">
+        </div>
+        <div class="top-bar-actions">
+          <div class="theme-pill" id="current-standard-pill">
+            <i class="fa-solid fa-book-open"></i>
+            <span>PMBOK Guide 6th + 7th</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Search Results Panel (Rendered dynamically when searching) -->
+      <section class="workspace-page" id="search-results-page">
+        <div class="page-header">
+          <h1 class="page-title" id="search-results-title">Search Results</h1>
+          <p class="page-subtitle" id="search-results-subtitle">Matches across the entire knowledge hub</p>
+        </div>
+        <div class="glass-card" style="margin-bottom: 24px; display: none;" id="search-empty-state">
+          <div style="text-align: center; padding: 40px;">
+            <i class="fa-regular fa-folder-open" style="font-size: 3rem; color: var(--color-text-muted); margin-bottom: 16px;"></i>
+            <h3>No results match your query</h3>
+            <p style="margin-top: 6px;">Try searching for "Risk", "WBS", "Cost", "Tailoring", or "Stewardship".</p>
+          </div>
+        </div>
+        <div class="grid-2" id="search-results-grid">
+          <!-- Dynamic results populated here -->
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 1: Dashboard / Overview
+           ========================================== -->
+      <section class="workspace-page active" id="dashboard-page">
+        <div class="page-header">
+          <h1 class="page-title">Learning Dashboard</h1>
+          <p class="page-subtitle">Welcome back! Keep up the momentum to master PMBOK principles.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Welcome Widget -->
+          <div class="glass-card welcome-card">
+            <div>
+              <h2 class="welcome-title">Master Project Management</h2>
+              <p class="welcome-text">Synthesize the value-driven approach of PMBOK 7th Edition (12 Principles, 8 Performance Domains) and the process structure of PMBOK 6th Edition.</p>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-value" id="metrics-mastered-count">0/20</div>
+                <div class="stat-label">Mastered Areas</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="metrics-cases-count">3</div>
+                <div class="stat-label">Case Studies</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="metrics-quiz-score">0%</div>
+                <div class="stat-label">High Score</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Study Path Checklist -->
+          <div class="glass-card" style="grid-column: span 1;">
+            <h3 style="margin-bottom: 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-map-location-dot" style="color: var(--cyan-primary);"></i> Recommended Study Path
+            </h3>
+            <div class="dashboard-learning-path">
+              <div class="path-step-card" onclick="switchPage('core')">
+                <div class="path-step-num">1</div>
+                <div class="path-step-info">
+                  <h4 class="path-step-title">PMBOK 7th Core</h4>
+                  <p class="path-step-desc">Master 12 Principles and 8 Domains</p>
+                </div>
+              </div>
+              <div class="path-step-card" onclick="switchPage('matrix')">
+                <div class="path-step-num">2</div>
+                <div class="path-step-info">
+                  <h4 class="path-step-title">Process Mapping</h4>
+                  <p class="path-step-desc">Understand 5 Groups & 10 KAs</p>
+                </div>
+              </div>
+              <div class="path-step-card" onclick="switchPage('learning')">
+                <div class="path-step-num">3</div>
+                <div class="path-step-info">
+                  <h4 class="path-step-title">Test Your Recall</h4>
+                  <p class="path-step-desc">Practice quizzes and flashcards</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px;">
+          <!-- Recent Case Study Quick Peek -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-clock-rotate-left" style="color: var(--violet-primary);"></i> Dynamic Case Study Highlight
+            </h3>
+            <div id="dashboard-case-highlight">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Resources & Youtube Quick Play -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-circle-play" style="color: var(--color-success);"></i> High-Yield Resources
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 12px;" id="dashboard-resource-highlight">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 2: Core PMBOK 7 Principles & Domains
+           ========================================== -->
+      <section class="workspace-page" id="core-page">
+        <div class="page-header">
+          <h1 class="page-title">PMBOK 7th Edition Explorer</h1>
+          <p class="page-subtitle">Interactive guide to the value-driven principles and performance domains of modern project management.</p>
+        </div>
+
+        <div class="tab-controls">
+          <button class="tab-btn active" id="core-tab-principles" onclick="toggleCoreSubTab('principles')">12 Principles</button>
+          <button class="tab-btn" id="core-tab-domains" onclick="toggleCoreSubTab('domains')">8 Performance Domains</button>
+        </div>
+
+        <!-- Principles Sub-panel -->
+        <div id="core-principles-panel" style="display: block;">
+          <div class="grid-3" id="principles-card-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Domains Sub-panel -->
+        <div id="core-domains-panel" style="display: none;">
+          <div class="grid-2" id="domains-card-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 3: Process Matrix (PMBOK 6th)
+           ========================================== -->
+      <section class="workspace-page" id="matrix-page">
+        <div class="page-header">
+          <h1 class="page-title">5 Process Groups & 10 Knowledge Areas</h1>
+          <p class="page-subtitle">The classic structure mapping 49 core processes from PMBOK 6th Edition. Click a process to see its details in ITTO Explorer.</p>
+        </div>
+
+        <div class="mapping-grid-container">
+          <!-- Process Groups Row -->
+          <div class="process-groups-bar" id="matrix-process-groups">
+            <!-- Dynamic PG rendering -->
+          </div>
+
+          <!-- Main Intersection Table -->
+          <div class="glass-card">
+            <div class="matrix-table-container">
+              <table class="matrix-table">
+                <thead>
+                  <tr>
+                    <th>Knowledge Area</th>
+                    <th>Initiating</th>
+                    <th>Planning</th>
+                    <th>Executing</th>
+                    <th>Monitoring & Controlling</th>
+                    <th>Closing</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-table-body">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 4: ITTO Explorer
+           ========================================== -->
+      <section class="workspace-page" id="itto-page">
+        <div class="page-header">
+          <h1 class="page-title">Interactive ITTO Explorer</h1>
+          <p class="page-subtitle">Navigate through the standard PMBOK processes to review Inputs, Tools & Techniques, and Outputs.</p>
+        </div>
+
+        <div class="itto-layout">
+          <!-- Process Directory -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 12px; font-size: 1.1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">Process Directory</h3>
+            <div class="itto-list" id="itto-process-directory-list">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- ITTO Flow Workspace -->
+          <div class="glass-card itto-display-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h2 id="itto-display-process-name" style="font-size: 1.5rem; color: #fff;">Develop Project Charter</h2>
+                <p id="itto-display-process-meta" style="font-size: 0.85rem; color: var(--cyan-primary);">Integration Management • Initiating Group</p>
+              </div>
+              <button class="btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;" id="itto-master-checkbox-btn" onclick="toggleProcessMasteryFromItto()">
+                <i class="fa-regular fa-circle-check"></i> <span>Mark Mastered</span>
+              </button>
+            </div>
+            
+            <p id="itto-display-process-desc" style="font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.5; border-top: 1px solid var(--glass-border); padding-top: 12px;">
+              The process of developing a document that formally authorizes the existence of a project and provides the project manager with the authority to apply organizational resources to project activities.
+            </p>
+
+            <div class="itto-diagram-container">
+              <!-- Inputs -->
+              <div class="itto-column inputs-col">
+                <div class="itto-col-header">Inputs</div>
+                <div class="itto-col-nodes" id="itto-inputs-nodes">
+                  <!-- JS -->
+                </div>
+              </div>
+
+              <!-- Tools -->
+              <div class="itto-column tools-col">
+                <div class="itto-col-header">Tools & Techniques</div>
+                <div class="itto-col-nodes" id="itto-tools-nodes">
+                  <!-- JS -->
+                </div>
+              </div>
+
+              <!-- Outputs -->
+              <div class="itto-column outputs-col">
+                <div class="itto-col-header">Outputs</div>
+                <div class="itto-col-nodes" id="itto-outputs-nodes">
+                  <!-- JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 5: Learning / Quizzes & Flashcards
+           ========================================== -->
+      <section class="workspace-page" id="learning-page">
+        <div class="page-header">
+          <h1 class="page-title">Active Learning Zone</h1>
+          <p class="page-subtitle">Challenge your knowledge retention with interactive cards and dynamic mock testing.</p>
+        </div>
+
+        <div class="learning-layout">
+          <!-- Left: Flashcards -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 8px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-regular fa-lightbulb" style="color: var(--cyan-primary);"></i> Smart Flashcards
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 24px;">Click the card to reveal the answer, and use the controls to cycle through terms.</p>
+            
+            <div class="flashcard-wrapper">
+              <div class="flashcard" id="study-flashcard" onclick="flipFlashcard()">
+                <div class="flashcard-inner">
+                  <div class="card-front">
+                    <span class="card-tag" id="flashcard-tag">Term</span>
+                    <h2 class="card-term" id="flashcard-front-content">Earned Value Management (EVM)</h2>
+                  </div>
+                  <div class="card-back">
+                    <span class="card-tag">Definition</span>
+                    <p class="card-definition" id="flashcard-back-content">A methodology that combines scope, schedule, and resource measurements to assess project performance and progress.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flashcard-controls">
+                <button class="btn-icon" onclick="prevFlashcard()" title="Previous Card"><i class="fa-solid fa-arrow-left"></i></button>
+                <span id="flashcard-index-indicator" style="font-weight: 600; font-size: 0.9rem;">1 / 10</span>
+                <button class="btn-icon" onclick="nextFlashcard()" title="Next Card"><i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quiz Box -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 8px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-clipboard-question" style="color: var(--violet-primary);"></i> Interactive PMP Simulator
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 24px;">Practice questions designed to match the PMP style. Instant feedback provided.</p>
+
+            <div class="quiz-wrapper" id="quiz-container">
+              <div class="quiz-progress">
+                <span id="quiz-progress-text">Question 1 of 5</span>
+                <span id="quiz-score-tracker">Score: 0 / 0</span>
+              </div>
+              <div class="progress-bar-bg" style="height: 4px; margin-bottom: 8px;">
+                <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 20%;"></div>
+              </div>
+              
+              <div class="quiz-question" id="quiz-question-field">
+                A project manager is currently compiling scope, timeline, and cost guidelines. What document is being consolidated?
+              </div>
+
+              <div class="quiz-options" id="quiz-options-grid">
+                <!-- Buttons dynamically loaded -->
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+                <button class="btn-primary" id="quiz-next-btn" style="display: none;" onclick="advanceQuizQuestion()">
+                  <span>Next Question</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quiz Results Widget -->
+            <div id="quiz-results-container" style="display: none; text-align: center; padding: 24px 0;">
+              <div style="width: 80px; height: 80px; border-radius: var(--radius-full); background: rgba(0, 242, 254, 0.1); color: var(--cyan-primary); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 16px;">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <h2 style="margin-bottom: 6px;">Session Completed!</h2>
+              <p style="margin-bottom: 20px;">You scored <span id="quiz-result-score-bold" style="color: var(--cyan-primary); font-weight: 700;">4 out of 5</span> (<span id="quiz-result-percentage">80%</span>)</p>
+              <div style="display: flex; justify-content: center; gap: 12px;">
+                <button class="btn-primary" onclick="resetQuizSession()">Try Another</button>
+                <button class="btn-secondary" onclick="switchPage('dashboard')">Back to Dashboard</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 6: Case Studies
+           ========================================== -->
+      <section class="workspace-page" id="cases-page">
+        <div class="page-header">
+          <div class="section-bar">
+            <div>
+              <h1 class="page-title">Case Studies & Applied Learning</h1>
+              <p class="page-subtitle">Explore complex project scenarios applying modern PMBOK methods. Add custom ones below.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <button class="btn-secondary" style="font-size: 0.85rem;" onclick="triggerCaseExport()" title="Export all case studies as JSON">
+                <i class="fa-solid fa-file-export"></i> <span>Backup</span>
+              </button>
+              <button class="btn-secondary" style="font-size: 0.85rem;" onclick="document.getElementById('case-import-input').click()" title="Import JSON backup">
+                <i class="fa-solid fa-file-import"></i> <span>Restore</span>
+              </button>
+              <input type="file" id="case-import-input" style="display: none;" accept=".json" onchange="handleCaseImport(event)">
+              
+              <button class="btn-primary" style="font-size: 0.85rem;" onclick="openCaseStudyModal(false)">
+                <i class="fa-solid fa-plus"></i> <span>Add Case Study</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-studies-container">
+          <!-- Filter/Search tools for Case studies -->
+          <div class="glass-card" style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
+              <i class="fa-solid fa-filter" style="color: var(--color-text-muted);"></i>
+              <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase;">Filter by Domain:</span>
+              <select class="form-control" id="case-filter-select" style="width: 240px; padding: 6px 12px; font-size: 0.85rem; border-radius: var(--radius-full);" onchange="filterCaseStudies()">
+                <option value="all">All Domains / Core Topics</option>
+                <!-- Filled in dynamically -->
+              </select>
+            </div>
+            <div id="case-count-indicator" style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 500; white-space: nowrap;">
+              Showing 3 case studies
+            </div>
+          </div>
+
+          <!-- Case Card Grid -->
+          <div class="case-grid" id="cases-cards-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           PAGE 7: PMBOK Knowledge Library
+           ========================================== -->
+      <section class="workspace-page" id="library-page">
+        <div class="page-header">
+          <div class="section-bar">
+            <div>
+              <h1 class="page-title">PMBOK Knowledge Library</h1>
+              <p class="page-subtitle">Nurture your project leadership with expert video masterclasses and academic case studies.</p>
+            </div>
+            <button class="btn-primary" id="library-add-video-btn" style="font-size: 0.85rem;" onclick="openVideoModal()">
+              <i class="fa-solid fa-circle-plus"></i> <span>Add Video Guide</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Library Tab Controls -->
+        <div class="tab-controls">
+          <button class="tab-btn active" id="library-tab-videos" onclick="toggleLibrarySubTab('videos')">
+            <i class="fa-solid fa-play"></i> Video Masterclasses
+          </button>
+          <button class="tab-btn" id="library-tab-articles" onclick="toggleLibrarySubTab('articles')">
+            <i class="fa-solid fa-graduation-cap"></i> Academic Case Studies
+          </button>
+        </div>
+
+        <!-- Panel 1: Videos Content -->
+        <div id="library-videos-panel" style="display: block;">
+          <div class="case-studies-container">
+            <!-- Video Hub Filters -->
+            <div class="glass-card" style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
+                <i class="fa-solid fa-sliders" style="color: var(--color-text-muted);"></i>
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase;">Status:</span>
+                <button class="tab-btn active" id="video-filter-all" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterVideoHub('all')">All Videos</button>
+                <button class="tab-btn" id="video-filter-unwatched" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterVideoHub('unwatched')">To Watch</button>
+                <button class="tab-btn" id="video-filter-watched" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterVideoHub('watched')">Watched</button>
+              </div>
+              <div id="video-count-indicator" style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 500; white-space: nowrap;">
+                Showing 3 videos
+              </div>
+            </div>
+
+            <!-- Videos Grid -->
+            <div class="videos-grid" id="videos-cards-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Academic Articles (MIT, Stanford, Oxford) -->
+        <div id="library-articles-panel" style="display: none;">
+          <div class="case-studies-container">
+            <!-- Articles filter and search bar -->
+            <div class="glass-card" style="padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 12px; flex-grow: 1; min-width: 320px;">
+                <i class="fa-solid fa-filter" style="color: var(--color-text-muted);"></i>
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase;">University:</span>
+                <button class="tab-btn active" id="article-filter-all" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterArticles('all')">All Universities</button>
+                <button class="tab-btn" id="article-filter-mit" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterArticles('MIT')">MIT Sloan</button>
+                <button class="tab-btn" id="article-filter-stanford" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterArticles('Stanford')">Stanford GSB</button>
+                <button class="tab-btn" id="article-filter-oxford" style="padding: 6px 16px; font-size: 0.8rem;" onclick="filterArticles('Oxford')">Oxford Saïd</button>
+              </div>
+              
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="search-container" style="width: 260px; padding: 4px 14px; background: rgba(0,0,0,0.2);">
+                  <i class="fa-solid fa-magnifying-glass" style="font-size: 0.8rem;"></i>
+                  <input type="text" class="search-input" id="article-search-input" placeholder="Search articles or cases..." oninput="handleArticleSearch()" style="font-size: 0.8rem;">
+                </div>
+                <div id="article-count-indicator" style="font-size: 0.85rem; color: var(--color-text-muted); font-weight: 500; white-space: nowrap;">
+                  Showing 20 articles
+                </div>
+              </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <div class="case-grid" id="articles-cards-container">
+              <!-- Rendered dynamically via JS (20 university case items) -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==========================================
+       MODALS SYSTEM
+       ========================================== -->
+
+  <!-- Modal 1: Add / Edit Case Study -->
+  <div class="modal-overlay" id="case-form-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="case-modal-title">Create Custom Case Study</h2>
+        <button class="modal-close-btn" onclick="closeModal('case-form-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="case-study-form" onsubmit="handleCaseSubmit(event)">
+        <input type="hidden" id="case-edit-index" value="">
+        
+        <div class="form-group">
+          <label class="form-label" for="case-form-title">Case Study Title</label>
+          <input type="text" id="case-form-title" class="form-control" placeholder="e.g. The Critical Path Recovery of Metro-Line" required>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="case-form-mapping">Primary PMBOK Mapping</label>
+            <select id="case-form-mapping" class="form-control" required>
+              <option value="Stewardship">Stewardship Principle</option>
+              <option value="Team">Team Principle / Domain</option>
+              <option value="Stakeholders">Stakeholders Principle / Domain</option>
+              <option value="Value">Value / Scope Domain</option>
+              <option value="Systems Thinking">Systems Thinking Principle</option>
+              <option value="Leadership">Leadership Principle</option>
+              <option value="Tailoring">Tailoring Principle / Domain</option>
+              <option value="Quality">Quality Principle / Domain</option>
+              <option value="Complexity">Complexity Principle</option>
+              <option value="Risk">Risk / Uncertainty Domain</option>
+              <option value="Adaptability & Resilience">Adaptability & Resilience Principle</option>
+              <option value="Change">Change / Delivery Domain</option>
+              <option value="Planning">Planning Performance Domain</option>
+              <option value="Project Work">Project Work Domain</option>
+              <option value="Measurement">Measurement Domain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="case-form-author">Author / Reference Name</label>
+            <input type="text" id="case-form-author" class="form-control" placeholder="e.g. Soumya Sen, PMP" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="case-form-problem">Problem Statement (Short Intro)</label>
+          <textarea id="case-form-problem" class="form-control" placeholder="Describe the project crisis, conflict, or starting challenge..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="case-form-applied">PMBOK Principles Applied (Methodology)</label>
+          <textarea id="case-form-applied" class="form-control" placeholder="How did you tailor project processes, perform risk analysis, or build collaborative teams to address the issue?" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="case-form-outcomes">Key Outcomes & Lessons Learned</label>
+          <textarea id="case-form-outcomes" class="form-control" placeholder="What were the quantitative or qualitative gains (e.g., saved 15% budget, decreased schedule variance, learned critical lesson)?" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('case-form-modal')">Cancel</button>
+          <button type="submit" class="btn-primary" id="case-form-submit-btn">Save Case Study</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Case Study Reader (Interactive Viewer) -->
+  <div class="modal-overlay" id="case-reader-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="reader-title">Case Study Reader</h2>
+        <button class="modal-close-btn" onclick="closeModal('case-reader-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="reader-meta-grid">
+        <div>
+          <span class="reader-meta-label">Core PMBOK Mapping</span>
+          <div class="reader-meta-value" id="reader-meta-mapping" style="color: var(--cyan-primary);">Tailoring</div>
+        </div>
+        <div>
+          <span class="reader-meta-label">Author / Reference</span>
+          <div class="reader-meta-value" id="reader-meta-author">Soumya Sen, PMP</div>
+        </div>
+      </div>
+
+      <div class="reader-section">
+        <h4 class="reader-section-title">The Challenge & Problem Context</h4>
+        <p class="reader-section-body" id="reader-body-problem">
+          Loading content...
+        </p>
+      </div>
+
+      <div class="reader-section">
+        <h4 class="reader-section-title">PMBOK Methodology & Principles Applied</h4>
+        <p class="reader-section-body" id="reader-body-applied">
+          Loading content...
+        </p>
+      </div>
+
+      <div class="reader-section">
+        <h4 class="reader-section-title">Outcomes & Lessons Learned</h4>
+        <p class="reader-section-body" id="reader-body-outcomes">
+          Loading content...
+        </p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-primary" onclick="closeModal('case-reader-modal')">Done Reading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Video Resource -->
+  <div class="modal-overlay" id="video-form-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Add YouTube Study Resource</h2>
+        <button class="modal-close-btn" onclick="closeModal('video-form-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="video-resource-form" onsubmit="handleVideoSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="video-form-title">Video Title</label>
+          <input type="text" id="video-form-title" class="form-control" placeholder="e.g. PMBOK 7th Edition Explained in 15 Mins" required>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="video-form-author">Speaker / Channel</label>
+            <input type="text" id="video-form-author" class="form-control" placeholder="e.g. Ricardo Vargas" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="video-form-duration">Duration</label>
+            <input type="text" id="video-form-duration" class="form-control" placeholder="e.g. 15:42" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="video-form-url">YouTube Video URL</label>
+          <input type="url" id="video-form-url" class="form-control" placeholder="e.g. https://www.youtube.com/watch?v=k1l1jZ1t0B0" required>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px; display: block;">Supports standard, share, or embed links. We will auto-extract the ID!</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('video-form-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">Add Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Media Lightbox Player -->
+  <div class="modal-overlay" id="video-player-modal">
+    <div class="modal-content" style="max-width: 800px; padding: 24px;">
+      <div class="modal-header" style="margin-bottom: 16px;">
+        <h2 class="modal-title" id="player-modal-title" style="font-size: 1.25rem;">YouTube Resource</h2>
+        <button class="modal-close-btn" onclick="closeVideoPlayer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="iframe-container">
+        <iframe id="player-youtube-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
+        <div id="player-modal-author" style="font-size: 0.85rem; color: var(--color-text-muted);">Speaker: Ricardo Vargas</div>
+        <button class="btn-primary" style="font-size: 0.8rem; padding: 6px 16px;" id="player-modal-watched-toggle-btn" onclick="togglePlayerVideoWatchedState()">
+          <i class="fa-solid fa-check"></i> Mark Watched
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript Loader -->
+  <script src="app.js"></script>
+</body>
+</html>
